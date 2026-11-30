@@ -13,7 +13,7 @@ thermos reviewers: devin/swe-2-1-max
 no-comments reviewer: devin/swe-2-1-max
 arena runners: devin/gemini-4-neon-high, devin/gpt-6-2-astra-high, engy/deepseek-v4.1-flash-1017(max)
 arena cross-judge pool: devin/gemini-4-neon-high, devin/gpt-6-2-astra-high, engy/deepseek-v4.1-flash-1017(max), devin/opus-5-5-high
-interrogate reviewers: devin/gemini-4-neon-high, devin/gpt-6-2-astra-high, engy/deepseek-v4.1-flash-1017(max)
+interrogate reviewers: devin/gemini-4-neon-high, devin/gpt-6-2-sol-max, devin/swe-2-1-max, engy/deepseek-v4.1-flash-1017(max)
 
 default effort: high
 session hook: on
