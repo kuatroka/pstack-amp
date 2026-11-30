@@ -1,0 +1,14 @@
+[pstack on Amp]
+You are running pstack skills inside Amp, not Claude Code. The skills are written for Claude Code; apply these translations.
+
+- Invoke skills by bare name with Amp's skill tool: poteto-mode, tdd, architect, how, why, interrogate, swarm, arena. The Claude form pstack:<name> is not an Amp invocation; strip the prefix.
+- Skill files live under the pstack plugin cache. When a skill references a relative file such as ../<name>/SKILL.md or references/<file>, read it with Amp's file tools at the absolute path inside the cache directory given in the skill's base directory note.
+- Where a skill dispatches the Claude Agent tool or names subagent_type such as pstack:poteto-agent or general-purpose: for same-model work use Amp's Task tool and include the role instructions in its brief. Where the role maps to a different model or effort, use the pstack_agent plugin tool with the role name; it dispatches a dedicated Amp agent on that role's model. Never pass Claude model aliases (opus, sonnet, fable, haiku) anywhere; Amp models use provider/model IDs.
+- Role-to-model mapping lives in the Amp sheet at ~/.config/amp/pstack-models.md (project override: .amp/pstack-models.md in the repo root). A role value of inherit-parent or auto means: use Task on the session model. A line naming an Amp model ID or an effort suffix @<level> means: dispatch through pstack_agent.
+- run_in_background maps to Task with mode async. Parallel review panels map to parallel async Task calls, or to parallel pstack_agent calls when the panel entries name distinct models: pass the panel role (arena runners, arena cross-judge pool, interrogate reviewers) with entry 1 for the first sheet entry, entry 2 for the second, and so on, one pstack_agent call per seat.
+- AskUserQuestion maps to Amp's ask_user_choice. TodoWrite or TaskCreate/TaskUpdate maps to an uncommitted Markdown checklist (todo.md) in the work directory, since Amp has no task-tracking tool.
+- Where poteto-mode requires worker.md as a subagent's first read, include its absolute cache path in the Task brief.
+- Scripts under the plugin, written as <plugin>/skills/<name>/<path>, run by their absolute cache path with bun or node as the script shebang names.
+- Claude Code's hook fires once per session; in Amp this injection is appended to every turn, so the routing mandate stays present as the transcript grows. Routing state does not persist across threads.
+- Amp does not read CLAUDE.md; project instructions live in AGENTS.md. Do not write pstack state into .claude/ paths for Amp's benefit; the Amp sheet is the only pstack configuration Amp reads.
+- Amp delegates long-running independent work to child threads with create_thread, which accepts an agent_mode. The pstack thread modes (pstack-bugfix, pstack-judgment, pstack-code, pstack-worker, pstack-strongest) run a whole thread on the role's sheet model; prefer them over pstack_agent for work that should keep its own context.

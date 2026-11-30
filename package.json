@@ -1,0 +1,11 @@
+{
+  "name": "pstack-amp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "pstack routing for Amp: mandate injection, role-to-model mapping, thread modes, and the pstack_agent tool.",
+  "type": "module",
+  "scripts": {
+    "test": "bun run tests/run.ts",
+    "install": "sh plugin/install.sh"
+  }
+}
