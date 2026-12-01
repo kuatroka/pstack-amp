@@ -3,7 +3,7 @@ import { assert, ampApi, enterFixture, makeAmp, makeFixture, PLUGIN_URL, report 
 
 const sheet = [
 	'arena runners: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max)',
-	'arena cross-judge pool: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max), devin/opus-5-5-high',
+	'arena cross-judge pool: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max)',
 	'interrogate reviewers: devin/gemini-4-neon-high, openai/gpt-6.2-sol @max, devin/swe-2-1-max, engy/deepseek-v4.1-flash-1017(max)',
 	'bug-fix: devin/swe-2-1-max',
 	'',
@@ -39,7 +39,6 @@ const lineups: Record<string, (string | [string, string])[]> = {
 		'devin/gemini-4-neon-high',
 		['openai/gpt-6.2-astra', 'xhigh'],
 		'engy/deepseek-v4.1-flash-1017(max)',
-		'devin/opus-5-5-high',
 	],
 	'interrogate reviewers': [
 		'devin/gemini-4-neon-high',
@@ -67,7 +66,7 @@ for (const [role, lineup] of Object.entries(lineups)) {
 }
 
 const extra = await dispatch({ role: 'arena cross-judge pool', entry: 4, prompt: 'probe' })
-assert(mock.created[0]?.model === 'devin/opus-5-5-high', 'cross-judge entry 4 routes to opus-5-5-high')
+assert(extra.includes('out of range'), 'cross-judge entry 4 is rejected, pool has 3 entries')
 checks++
 
 const outOfRange = await dispatch({ role: 'interrogate reviewers', entry: 5, prompt: 'probe' })

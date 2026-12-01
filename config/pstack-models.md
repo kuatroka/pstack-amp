@@ -12,7 +12,7 @@ swarm workers: devin/swe-2-1-max
 thermos reviewers: devin/swe-2-1-max
 no-comments reviewer: devin/swe-2-1-max
 arena runners: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max)
-arena cross-judge pool: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max), devin/opus-5-5-high
+arena cross-judge pool: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max)
 interrogate reviewers: devin/gemini-4-neon-high, openai/gpt-6.2-sol @max, devin/swe-2-1-max, engy/deepseek-v4.1-flash-1017(max)
 
 default effort: high
