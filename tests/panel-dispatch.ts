@@ -2,9 +2,9 @@
 import { assert, ampApi, enterFixture, makeAmp, makeFixture, PLUGIN_URL, report } from './helpers.ts'
 
 const sheet = [
-	'arena runners: devin/gemini-4-neon-high, devin/gpt-6-2-astra-high, engy/deepseek-v4.1-flash-1017(max)',
-	'arena cross-judge pool: devin/gemini-4-neon-high, devin/gpt-6-2-astra-high, engy/deepseek-v4.1-flash-1017(max), devin/opus-5-5-high',
-	'interrogate reviewers: devin/gemini-4-neon-high, devin/gpt-6-2-sol-max, devin/swe-2-1-max, engy/deepseek-v4.1-flash-1017(max)',
+	'arena runners: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max)',
+	'arena cross-judge pool: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max), devin/opus-5-5-high',
+	'interrogate reviewers: devin/gemini-4-neon-high, openai/gpt-6.2-sol @max, devin/swe-2-1-max, engy/deepseek-v4.1-flash-1017(max)',
 	'bug-fix: devin/swe-2-1-max',
 	'',
 ].join('\n')
@@ -27,34 +27,40 @@ async function dispatch(input: Record<string, unknown>) {
 assert(mock.toolExecute, 'pstack_agent tool registered')
 checks++
 
-const lineups: Record<string, string[]> = {
+// Entries carry either the expected model alone (effort-encoded IDs take no
+// effort parameter) or [model, effort] for internal models with an @level.
+const lineups: Record<string, (string | [string, string])[]> = {
 	'arena runners': [
 		'devin/gemini-4-neon-high',
-		'devin/gpt-6-2-astra-high',
+		['openai/gpt-6.2-astra', 'xhigh'],
 		'engy/deepseek-v4.1-flash-1017(max)',
 	],
 	'arena cross-judge pool': [
 		'devin/gemini-4-neon-high',
-		'devin/gpt-6-2-astra-high',
+		['openai/gpt-6.2-astra', 'xhigh'],
 		'engy/deepseek-v4.1-flash-1017(max)',
 		'devin/opus-5-5-high',
 	],
 	'interrogate reviewers': [
 		'devin/gemini-4-neon-high',
-		'devin/gpt-6-2-sol-max',
+		['openai/gpt-6.2-sol', 'max'],
 		'devin/swe-2-1-max',
 		'engy/deepseek-v4.1-flash-1017(max)',
 	],
 }
 for (const [role, lineup] of Object.entries(lineups)) {
-	for (const [index, want] of lineup.entries()) {
+	for (const [index, spec] of lineup.entries()) {
 		const entry = index + 1
+		const [wantModel, wantEffort] = Array.isArray(spec) ? spec : [spec, undefined]
 		const out = await dispatch({ role, entry, prompt: 'probe' })
 		assert(
-			mock.created[0]?.model === want,
-			`${role} entry ${entry} routes to ${want}, got ${mock.created[0]?.model}`,
+			mock.created[0]?.model === wantModel,
+			`${role} entry ${entry} routes to ${wantModel}, got ${mock.created[0]?.model}`,
 		)
-		assert(mock.created[0]?.effort === undefined, `${role} entry ${entry} sets no explicit effort`)
+		assert(
+			mock.created[0]?.effort === wantEffort,
+			`${role} entry ${entry} effort ${wantEffort ?? 'unset'}, got ${mock.created[0]?.effort ?? 'unset'}`,
+		)
 		assert(typeof out === 'string', `${role} entry ${entry} returns a string`)
 		checks += 3
 	}

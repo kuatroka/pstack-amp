@@ -29,7 +29,7 @@ Edit `config/pstack-models.md` here, or the live copy at `~/.config/amp/pstack-m
 ```
 bug-fix: devin/swe-2-1-max
 judgment and prose: anthropic/claude-opus-5-5 @xhigh
-arena runners: devin/gemini-4-neon-high, devin/gpt-6-2-astra-high, engy/deepseek-v4.1-flash-1017(max)
+arena runners: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max)
 default effort: high
 session hook: on
 ```
