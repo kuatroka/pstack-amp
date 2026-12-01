@@ -2,9 +2,9 @@
 import { assert, ampApi, enterFixture, makeAmp, makeFixture, PLUGIN_URL, report } from './helpers.ts'
 
 const sheet = [
-	'arena runners: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max)',
-	'arena cross-judge pool: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max)',
-	'interrogate reviewers: devin/gemini-4-neon-high, openai/gpt-6.2-sol @max, devin/swe-2-1-max, engy/deepseek-v4.1-flash-1017(max)',
+	'arena runners: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max), devin/swe-2-1-max',
+	'arena cross-judge pool: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max), devin/swe-2-1-max',
+	'interrogate reviewers: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, devin/swe-2-1-max, engy/deepseek-v4.1-flash-1017(max)',
 	'bug-fix: devin/swe-2-1-max',
 	'',
 ].join('\n')
@@ -34,15 +34,17 @@ const lineups: Record<string, (string | [string, string])[]> = {
 		'devin/gemini-4-neon-high',
 		['openai/gpt-6.2-astra', 'xhigh'],
 		'engy/deepseek-v4.1-flash-1017(max)',
+		'devin/swe-2-1-max',
 	],
 	'arena cross-judge pool': [
 		'devin/gemini-4-neon-high',
 		['openai/gpt-6.2-astra', 'xhigh'],
 		'engy/deepseek-v4.1-flash-1017(max)',
+		'devin/swe-2-1-max',
 	],
 	'interrogate reviewers': [
 		'devin/gemini-4-neon-high',
-		['openai/gpt-6.2-sol', 'max'],
+		['openai/gpt-6.2-astra', 'xhigh'],
 		'devin/swe-2-1-max',
 		'engy/deepseek-v4.1-flash-1017(max)',
 	],
@@ -65,9 +67,14 @@ for (const [role, lineup] of Object.entries(lineups)) {
 	}
 }
 
-const extra = await dispatch({ role: 'arena cross-judge pool', entry: 4, prompt: 'probe' })
-assert(extra.includes('out of range'), 'cross-judge entry 4 is rejected, pool has 3 entries')
+const extra = await dispatch({ role: 'arena cross-judge pool', entry: 5, prompt: 'probe' })
+assert(extra.includes('out of range'), 'cross-judge entry 5 is rejected, pool has 4 entries')
 checks++
+
+const seat4 = await dispatch({ role: 'arena cross-judge pool', entry: 4, prompt: 'probe' })
+assert(mock.created[0]?.model === 'devin/swe-2-1-max', 'cross-judge entry 4 routes to swe-2-1-max')
+assert(mock.created[0]?.effort === undefined, 'cross-judge entry 4 sets no explicit effort')
+checks += 2
 
 const outOfRange = await dispatch({ role: 'interrogate reviewers', entry: 5, prompt: 'probe' })
 assert(outOfRange.includes('4 sheet entries') && outOfRange.includes('out of range'), 'entry 5 is rejected with the entry count')

@@ -7,13 +7,13 @@ bug-fix: devin/swe-2-1-max
 perf-issue: devin/swe-2-1-max
 hillclimb: devin/swe-2-1-max
 judgment and prose: devin/swe-2-1-max
-strongest judgment: devin/gemini-4-neon-high
+strongest judgment: openai/gpt-6.2-astra @xhigh
 swarm workers: devin/swe-2-1-max
 thermos reviewers: devin/swe-2-1-max
 no-comments reviewer: devin/swe-2-1-max
-arena runners: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max)
-arena cross-judge pool: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max)
-interrogate reviewers: devin/gemini-4-neon-high, openai/gpt-6.2-sol @max, devin/swe-2-1-max, engy/deepseek-v4.1-flash-1017(max)
+arena runners: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max), devin/swe-2-1-max
+arena cross-judge pool: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, engy/deepseek-v4.1-flash-1017(max), devin/swe-2-1-max
+interrogate reviewers: devin/gemini-4-neon-high, openai/gpt-6.2-astra @xhigh, devin/swe-2-1-max, engy/deepseek-v4.1-flash-1017(max)
 
 default effort: high
 session hook: on
